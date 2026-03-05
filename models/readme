@@ -1,0 +1,126 @@
+📦 Mongoose User Model (Concept Notes)
+
+This file defines a User Model using Mongoose.
+It helps our Node.js application interact with the MongoDB database in a structured way.
+
+📌 1. Importing Mongoose
+const mongoose = require("mongoose")
+Concept
+
+Mongoose is a library used to connect Node.js with MongoDB.
+
+It provides tools to define schemas and models.
+
+Why it is required
+
+MongoDB is schema-less, meaning it does not enforce structure.
+
+Mongoose allows us to:
+
+Define structure for data
+
+Validate data
+
+Interact with the database easily
+
+📌 2. Creating a Schema
+const userSchema = new mongoose.Schema({
+  name: String,
+  email: String,
+  password: String
+})
+Concept
+
+A Schema defines the structure of a document inside a MongoDB collection.
+
+Think of it like a blueprint or template.
+
+In this schema we define:
+Field	Type
+name	String
+email	String
+password	String
+Why it is required
+
+It ensures that every user stored in the database follows the same structure.
+
+Example document in MongoDB:
+
+{
+  "name": "Neet",
+  "email": "neet@gmail.com",
+  "password": "12345"
+}
+📌 3. Creating a Model
+const userModel = mongoose.model('user', userSchema)
+Concept
+
+A Model is a JavaScript object used to interact with the database.
+
+It allows us to perform operations like:
+
+Create user
+
+Read user
+
+Update user
+
+Delete user
+
+These operations are called CRUD operations.
+
+Why it is required
+
+Without a model, we cannot easily interact with MongoDB.
+
+Example usage:
+
+userModel.create({
+  name: "Neet",
+  email: "neet@gmail.com",
+  password: "123"
+})
+📌 4. Exporting the Model
+module.exports = userModel
+Concept
+
+This line exports the model so that other files can use it.
+
+Why it is required
+
+We usually use models in files like:
+
+app.js
+
+routes
+
+controllers
+
+Example:
+
+const userModel = require('./models/user')
+
+Now we can perform database operations.
+
+📊 Flow of This File
+Mongoose Library
+       │
+       ▼
+Create Schema (structure of data)
+       │
+       ▼
+Create Model (tool to interact with DB)
+       │
+       ▼
+Export Model (use in other files)
+🎯 Summary
+Concept	Purpose
+Mongoose	Connect Node.js with MongoDB
+Schema	Defines data structure
+Model	Used to perform database operations
+module.exports	Makes model usable in other files
+
+✅ Simple Idea
+
+Schema → defines structure
+Model → interacts with database

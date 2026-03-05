@@ -3,10 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Form</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Hello from body!</h1>
-    <small>Small Hello!</small>
+    <form action="/get-form-data" method="post">
+        <input type="text" placeholder="enter your name" name="name">
+        <input type="text" placeholder="enter your email" name="email">
+        <input type="password" placeholder="enter your password" name="password">
+        <button value="submit" id="submitBtn">Submit Form</button>
+    </form>
+    <script src="script.js"></script>
 </body>
 </html>
