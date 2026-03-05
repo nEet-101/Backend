@@ -1,27 +1,44 @@
-//imporrt of package http
-const http = require('http')
+//import express package
+const express = require('express'); //express is a toolbox using which we can create server
+const app = express(); // this open ups the toolbox (stores tools inside app varible)
+const morgan = require('morgan');
 
-//server creation
-const server = http.createServer((req, res) => {
-    //routing
-    if(req.url=="/profile"){
-        res.end("The profile page")
-    }
 
-    if(req.url=="/"){
-        res.end("Welcome to homepage")
-    }
+//rendering html page on brower -> this is done through installing view engine -> "ejs"
+app.set('view engine', 'ejs')
 
-    if (req.url=="/accounts"){
-        res.end("Welcome to accounts!")
-    }
+//third-party middleware -> morgan (provides the details regarding http methods)
+app.use(morgan('dev'));
 
-    if (req.url == "/login"){
-        res.end("Login page!")
-    }
+//custom middleware
+// app.use((req,res,next) => {
+//     console.log("Hello from middleware");
+//     const a = 10;
+//     const b = 20;
+//     console.log(a+b);
+//     return next();
+// })
 
+app.get('/home', (req,res) => {
+    res.render('index')
 })
 
-//run server -> any port should listen for runnig the server
-server.listen(3000)
+//routing
+//creating a particular middleware for specific request only
+app.get('/', (req,res,next) => {
+    console.log("Hello from personal middleware!");
+    next()
+}, 
+(req,res) => {
+    res.send("Hello there!")
+})
 
+app.get('/profile', (req,res) => {
+    res.send("Profiling in progress..")
+})
+
+app.get('/about', (req,res) => {
+    res.send("About in progress")
+})
+
+app.listen(3000)

@@ -1,0 +1,221 @@
+🚀 Node.js & Express Basics
+
+This document explains the fundamental concepts required to build a basic Express server.
+
+📦 package.json
+📖 What is package.json?
+
+package.json is the heart of a Node.js project.
+
+It contains:
+
+Project name & version
+
+Dependencies (installed packages)
+
+Scripts (like start command)
+
+Project metadata
+
+👉 It is automatically created using:
+
+npm init -y
+🧠 Why It Is Important?
+
+Manages project dependencies
+
+Helps in sharing project
+
+Allows others to install all packages using:
+
+npm install
+📁 node_modules
+📖 What is node_modules?
+
+node_modules is a folder that contains all installed dependencies of your project.
+
+Example:
+
+If you install Express:
+
+npm install express
+
+It gets stored inside node_modules.
+
+⚠ Important Notes
+
+It can become very large
+
+It should NOT be uploaded to GitHub
+
+It can be regenerated using:
+
+npm install
+
+Because dependencies are already listed in package.json.
+
+🔐 package-lock.json
+📖 What is package-lock.json?
+
+This file stores the exact version of every installed dependency.
+
+👉 It ensures:
+
+Same dependency versions
+
+No unexpected breaking changes
+
+Consistent installs across machines
+
+🎯 Difference
+File	Purpose
+package.json	Lists dependencies
+package-lock.json	Locks exact dependency versions
+🔄 npx nodemon app.js
+📖 What is Nodemon?
+
+Nodemon is a development tool that automatically restarts your Node.js server when file changes are detected.
+
+🧠 Command
+npx nodemon app.js
+What It Does:
+
+Runs your app
+
+Watches file changes
+
+Restarts automatically
+
+👉 Saves time during development.
+
+📦 Installing Express
+📖 What is Express?
+
+Express is a minimal and flexible Node.js framework used to build web servers and APIs.
+
+🧠 Installation
+npm install express
+🧩 Basic Server Example
+const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => {
+  res.send("Hello there!");
+});
+
+app.listen(3000);
+
+👉 This creates a server running on port 3000.
+
+🖥 Rendering HTML Pages Using View Engine (EJS)
+
+By default, Express cannot directly render HTML templates dynamically.
+
+For that, we use a View Engine.
+
+📦 Install EJS
+npm install ejs
+⚙ Setup EJS in Express
+app.set('view engine', 'ejs');
+📂 Folder Structure
+
+When using EJS:
+
+Create a folder named:
+
+views
+
+Inside it create:
+
+index.ejs
+
+👉 .ejs files contain HTML + embedded JavaScript.
+
+📌 Example
+app.get('/home', (req, res) => {
+  res.render('index');
+});
+
+👉 This renders:
+
+views/index.ejs
+🛣 Routing in Express
+
+Routing means defining different URLs for different responses.
+
+Example:
+
+app.get('/', (req, res) => {
+  res.send("Hello there!");
+});
+
+app.get('/profile', (req, res) => {
+  res.send("Profiling in progress..");
+});
+
+app.get('/about', (req, res) => {
+  res.send("About in progress");
+});
+🧱 Middlewares in Express
+📖 What is Middleware?
+
+Middleware is a function that runs:
+
+Request → Middleware → Response
+
+It sits between request and response.
+
+🧠 Types of Middlewares
+1️⃣ Built-in Middleware
+
+Provided by Express.
+
+Example:
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+2️⃣ Custom Middleware
+
+Created by developer.
+
+Example:
+
+app.use((req, res, next) => {
+  console.log("Middleware executed");
+  next();
+});
+
+👉 next() passes control to next middleware.
+
+3️⃣ Third-Party Middleware
+
+Installed from npm.
+
+Examples:
+
+cors
+
+morgan
+
+body-parser
+
+Install example:
+
+npm install cors
+🎯 Final Summary
+
+package.json → Project configuration file
+
+node_modules → Contains installed dependencies
+
+package-lock.json → Locks exact versions
+
+nodemon → Auto restarts server
+
+express → Server framework
+
+ejs → View engine for rendering HTML
+
+middleware → Functions between request & response
+
+🔥 These are the fundamental building blocks of an Express application.
